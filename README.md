@@ -1,6 +1,6 @@
 # ResearchLoop
 
-Investigate a research question, look for earlier work, and test ideas against real evidence. Claude Code and Codex share one skill with 22 commands.
+Investigate a research question, look for earlier work, and test ideas against real evidence. Claude Code and Codex share one skill with 23 commands.
 
 ## Try it now
 
@@ -82,6 +82,26 @@ Start each row with `/ResearchLoop` in Claude Code or `$ResearchLoop` in Codex. 
 | `resume` | **⟦earlier handoff⟧** or use the journal option below | Recovery before further work |
 | `report` | **⟦study or results and intended audience⟧** | Findings, limitations and next decisions |
 
+### Fit the skill to your project
+
+| Fixed command | Your input | Result |
+|---|---|---|
+| `customize` | **⟦everything your project must check, in your own words⟧** | Which requirements are already built in, and which were pinned for your project |
+
+## Project checks
+
+You do not need to know which checks ResearchLoop already performs. Describe everything your project needs to verify. The skill compares each item with its built-in checks. It passes only the missing or stricter ones to [AddInstructions](https://github.com/Wang-YuLo/op_AddInstructions), which pins them as hard rules in your project's `CLAUDE.md` or `AGENTS.md`. Other projects are unaffected. Install AddInstructions first; without it, ResearchLoop lists the rules for you to add.
+
+**Completed example · ready to run in Claude Code**
+
+```text
+/ResearchLoop customize Every result must use a held-out test set, use at least 5 random seeds, report each hospital site separately, and include a power analysis before the trial.
+```
+
+A typical answer reports the held-out test set as already built in, the 5 seeds as stricter than the built-in check, and the per-site results and power analysis as new. AddInstructions then pins those three. From then on ResearchLoop reports each relevant rule as passed, failed or not checked.
+
+If you list requirements while using another command, the skill applies the missing ones in that run and asks before pinning them. Add `--dry-run` to see the result without writing anything. To view or remove pinned rules, use AddInstructions. See [project checks](references/project-checks.md).
+
 ## Options
 
 Insert options after the command and before the research question. Omit options you do not need.
@@ -121,3 +141,7 @@ If Codex already lists a copy under `~/.codex/skills/ResearchLoop/`, update that
 The optional [Python helper](scripts/check_audit.py) needs Python 3.9+ and the standard library. It checks [audit records](references/novelty-audit.md#json-records) and maintains the journal. Earlier installations kept this script in the root. Update any shell shortcuts to point to `scripts/check_audit.py`.
 
 Searches, execution and independent agents depend on the host's tools and permissions. A single-model review is identified as such. ResearchLoop runs during the active session. It does not start a background service.
+
+## License
+
+[MIT](LICENSE) © 2026 Wang-YuLo
